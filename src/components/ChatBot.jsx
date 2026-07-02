@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { FiMessageSquare, FiX, FiSend } from 'react-icons/fi';
+import robotIcon from '../assets/robot.png';
 
 const responses = [
   { keywords: ['menu', 'food', 'eat', 'hungry'], reply: 'We have Pizza, Burgers, Sushi, Desserts, Drinks, and Indian dishes! Browse our Home page to see the full menu.' },
@@ -54,12 +55,12 @@ export default function ChatBot() {
   return (
     <>
       <button className={`chatbot-toggle ${open ? 'open' : ''}`} onClick={() => setOpen(!open)}>
-        {open ? <FiX /> : <img src="./src/assets/robot.png" alt="Chat" className="chatbot-toggle-icon bouncing" style={{ width: '80px', height: '60px' }} />}
+        {open ? <FiX /> : <img src={robotIcon} alt="Chat" className="chatbot-toggle-icon bouncing" style={{ width: '80px', height: '60px' }} />}
       </button>
 
       <div className={`chatbot-window ${open ? 'open' : ''}`}>
         <div className="chatbot-header">
-          <img src="./src/assets/robot.png" alt="FoodBot" className="chatbot-header-icon" />
+          <img src={robotIcon} alt="FoodBot" className="chatbot-header-icon" />
           <span>FoodBot Assistant</span>
         </div>
         <div className="chatbot-body">
